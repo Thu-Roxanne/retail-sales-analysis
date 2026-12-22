@@ -54,7 +54,7 @@ A commercial manager planning the next year asks: "What drives our sales, and wh
 ## Files
 
 - [`retail_sales_analysis.xlsx`](retail_sales_analysis.xlsx): dashboard, findings, KPIs, summary tables and cleaning log
-- [`power_query/queries.m`](power_query/queries.m): the Power Query code, readable without opening Excel
+- [`power_query/queries.pq`](power_query/queries.pq): the Power Query code, readable without opening Excel
 
 The raw data is not included. To refresh the queries, download it from the source below and change `FilePath` in the `Clean_Sales` query.
 
