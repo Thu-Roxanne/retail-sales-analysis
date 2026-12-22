@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online retail sales performance | Roxanne</title>
+<meta name="description" content="An Excel and Power Query analysis of 541,909 online retail transaction lines: seasonality, products, markets, cancellations and repeat customers.">
+<style>
+:root{color-scheme:light dark;--bg:#fff;--ink:#17222e;--mut:#5a6775;--line:#dfe4ea;--band:#f1f5f9;--bar:#2a78d6;--soft:#a9c8ee;--link:#1c5cab}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#12181f;--ink:#edf1f5;--mut:#a3afbc;--line:#2c3641;--band:#1b232c;--bar:#3987e5;--soft:#31557f;--link:#8ab8f0}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#12181f;--ink:#edf1f5;--mut:#a3afbc;--line:#2c3641;--band:#1b232c;--bar:#3987e5;--soft:#31557f;--link:#8ab8f0}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+main,.top{max-width:940px;margin:0 auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:center;padding-top:18px;font-size:15px}
+a{color:var(--link)}button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;padding:5px 12px;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,.hit:focus-visible{outline:2px solid var(--bar);outline-offset:2px}
+h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;letter-spacing:-.02em;margin:44px 0 14px;max-width:18ch;text-wrap:balance}
+h2{font-size:25px;line-height:1.25;letter-spacing:-.01em;margin:60px 0 8px;text-wrap:balance}p{margin:0 0 14px;max-width:68ch}.lead{font-size:19px;color:var(--mut)}.mut{color:var(--mut);font-size:15px}
+.k{display:grid;grid-template-columns:repeat(5,1fr);background:var(--band);border-radius:8px;margin:30px 0 0}.k div{padding:16px 18px}.k b{display:block;font-size:27px;line-height:1.2}.k span{font-size:14px;color:var(--mut)}
+figure{margin:18px 0 0}svg{display:block;width:100%;height:auto;overflow:visible}svg text{fill:var(--mut);font-size:13px}svg .v,svg .n{fill:var(--ink)}.grid{stroke:var(--line)}
+.hit{fill:transparent}.tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.4;padding:7px 10px;border-radius:6px;opacity:0;z-index:2}
+details{margin-top:10px;font-size:15px}summary{cursor:pointer;color:var(--link)}table{border-collapse:collapse;margin-top:8px;width:100%;font-variant-numeric:tabular-nums}th,td{padding:6px 10px 6px 0;border-bottom:1px solid var(--line);text-align:left}td.r,th.r{text-align:right}
+.so{border-top:1px solid var(--line);margin-top:18px;padding-top:12px}.so b{font-weight:600}li{margin-bottom:8px;max-width:68ch}ul{padding-left:20px}footer{margin:64px 0 50px;padding-top:18px;border-top:1px solid var(--line);font-size:15px;color:var(--mut)}
+.wrap{overflow-x:auto}@media(max-width:700px){.k{grid-template-columns:1fr 1fr}h2{margin-top:46px}}
+</style></head><body>
+<div class="top"><a href="https://github.com/Thu-Roxanne">Roxanne on GitHub</a><button id="th" type="button">Dark theme</button></div>
+<main>
+<h1>What drives sales at an online gift retailer?</h1>
+<p class="lead">I analysed 541,909 transaction lines from a UK retailer, from 1 December 2010 to 9 December 2011, using Excel and Power Query. The transactions are real. The business request is a scenario for my portfolio.</p>
+<p><a href="https://github.com/Thu-Roxanne/retail-sales-analysis">See the code and workbook</a></p>
+<div class="k"><div><b>£9.73M</b><span>Net revenue</span></div><div><b>19,772</b><span>Orders</span></div><div><b>£516</b><span>Average order value</span></div><div><b>4.7%</b><span>Cancellation rate, by value</span></div><div><b>65.3%</b><span>Repeat customer rate</span></div></div>
+
+<h2>Autumn is the peak</h2>
+<p>September to November 2011 brought in 37.7% of net revenue across the 12 full months. December 2011 looks low because the data stops on the 9th.</p>
+<figure><div id="c1"></div></figure>
+<p class="so"><b>Recommendation:</b> agree stock and staffing for autumn by the end of August. One year can't prove the pattern repeats, so check it against another year first.</p>
+
+<h2>Two orders make up half of all cancelled value</h2>
+<p>One order in January and one in December, worth £245,653 together, were each cancelled within about 20 minutes. They look like entry errors, but the data can't confirm it.</p>
+<figure><div id="c2"></div></figure>
+<p class="so"><b>Recommendation:</b> ask for confirmation when an order quantity is unusually large, and report the cancellation rate with and without these two orders.</p>
+
+<h2>Sales are spread across many products</h2>
+<p>It takes 834 of 3,813 products to reach 80% of net revenue. The best seller, a cake stand, brings in only 1.7%.</p>
+<figure><div id="c3"></div></figure>
+<p class="so"><b>Recommendation:</b> protect the availability of these 834 products first, and review the slowest sellers.</p>
+
+<h2>15.3% of net revenue comes from outside the UK</h2>
+<p>The Netherlands and Ireland lead, but each has fewer than 10 customers with an ID. Germany and France have a much wider customer base.</p>
+<figure><div id="c4"></div></figure>
+<p class="so"><b>Recommendation:</b> treat the Netherlands and Ireland as key accounts, and test growth in Germany and France first.</p>
+
+<h2>Repeat customers bring in most sales</h2>
+<p>Customers with two or more orders account for 92.8% of sales that have a customer ID. However, 14.8% of sales have no ID, so this describes known customers only.</p>
+<p class="so"><b>Recommendation:</b> prioritise keeping existing customers, and record a customer ID on every order.</p>
+
+<h2>How I cleaned the data</h2>
+<div class="wrap"><table><thead><tr><th>Step</th><th class="r">Rows</th></tr></thead><tbody>
+<tr><td>Raw rows</td><td class="r">541,909</td></tr><tr><td>Exact duplicates removed</td><td class="r">−5,268</td></tr><tr><td>Non-product lines excluded, such as postage and fees</td><td class="r">−2,940</td></tr><tr><td>Zero-price and stock-adjustment lines excluded</td><td class="r">−2,493</td></tr><tr><td>One order entry error excluded</td><td class="r">−1</td></tr><tr><td><b>Rows used</b></td><td class="r"><b>531,207</b></td></tr></tbody></table></div>
+<p style="margin-top:14px">The product and country totals both match the monthly total exactly.</p>
+
+<h2>What this analysis can't show</h2>
+<ul><li>Profit, because the data has no costs.</li><li>Whether the autumn peak repeats every year.</li><li>Some reversals were booked as manual entries and excluded, so a few products may be slightly overstated.</li></ul>
+<footer>Data: Chen, D. (2015). <a href="https://doi.org/10.24432/C5BW33">Online Retail</a>. UCI Machine Learning Repository. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Cleaned and summarised for this project.</footer>
+</main><div class="tip" id="tip"></div>
+<script>
+const M=[["Dec 10", 758090, 17548], ["Jan 11", 578855, 91525], ["Feb 11", 499464, 8336], ["Mar 11", 679329, 10504], ["Apr 11", 482062, 33316], ["May 11", 731005, 8948], ["Jun 11", 684875, 13714], ["Jul 11", 676812, 11407], ["Aug 11", 701290, 22927], ["Sep 11", 1011340, 16981], ["Oct 11", 1061701, 41613], ["Nov 11", 1427125, 24991], ["Dec 11", 440400, 174091]],P=[["Regency cakestand 3 tier", 164459], ["White hanging heart T-light holder", 99791], ["Party bunting", 98244], ["Jumbo bag red retrospot", 92176], ["Rabbit night light", 66662], ["Paper chain kit 50's Christmas", 63715], ["Assorted colour bird ornament", 58792], ["Chilli lights", 53747], ["Popcorn holder", 50968], ["Spotty bunting", 42665]],C=[["Netherlands", 283480], ["Ireland", 259380], ["Germany", 200620], ["France", 182077], ["Australia", 136922], ["Switzerland", 52483], ["Spain", 51747], ["Belgium", 36663], ["Japan", 35420], ["Sweden", 35166]];
+const f=n=>'£'+n.toLocaleString('en-GB'),k=n=>'£'+(n>=1e6?(n/1e6).toFixed(2)+'M':Math.round(n/1e3)+'k'),tip=document.getElementById('tip'),esc=s=>s.replace(/&/g,'&amp;');
+function tbl(h,rows){return `<details><summary>Show the numbers</summary><div class="wrap"><table><thead><tr>${h.map((x,i)=>`<th class="${i?'r':''}">${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<td class="${i?'r':''}">${i?f(x):esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`}
+function cols(id,i,max,step,hot,lab,name){const small=innerWidth<620,W=small?420:900,H=small?270:310,L=52,B=H-28,w=(W-L)/13,y=v=>B-(B-22)*v/max;let s='';
+ for(let t=0;t<=max;t+=step)s+=`<line class="grid" x1="${L}" x2="${W}" y1="${y(t)}" y2="${y(t)}"/><text x="${L-8}" y="${y(t)+4}" text-anchor="end">${t?k(t):'£0'}</text>`;
+ M.forEach((r,j)=>{const x=L+j*w+w*.16,bw=w*.68,h=B-y(r[i]);s+=`<path d="M${x} ${B}v${-h+3}q0-3 3-3h${bw-6}q3 0 3 3v${h-3}z" fill="var(--${hot.includes(j)?'bar':'soft'})"/>`;
+ if(!small||j%3==0)s+=`<text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${r[0]}</text>`;if(lab.includes(j))s+=`<text class="v" x="${x+bw/2}" y="${y(r[i])-7}" text-anchor="middle">${k(r[i])}</text>`;
+ s+=`<rect class="hit" tabindex="0" x="${L+j*w}" y="0" width="${w}" height="${B}" data-t="${r[0]}${j==12?' (9 days)':''}: ${f(r[i])}" aria-label="${r[0]}: ${f(r[i])}"/>`});
+ document.getElementById(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${name}">${s}</svg>`+tbl(['Month',name],M.map(r=>[r[0],r[i]]))}
+function bars(id,D,name,first){const small=innerWidth<620,W=small?420:900,L=small?190:270,rh=31,max=D[0][1];let s='';D.forEach((r,j)=>{const y=j*rh,w=(W-L-62)*r[1]/max,n=small&&r[0].length>25?r[0].slice(0,24)+'…':r[0];
+ s+=`<text class="n" x="${L-10}" y="${y+20}" text-anchor="end">${esc(n)}</text><path d="M${L} ${y+5}h${w-3}q3 0 3 3v15q0 3-3 3h${-w+3}z" fill="var(--bar)"/><text class="v" x="${L+w+8}" y="${y+20}">${k(r[1])}</text><rect class="hit" tabindex="0" x="0" y="${y}" width="${W}" height="${rh}" data-t="${esc(r[0])}: ${f(r[1])}" aria-label="${esc(r[0])}: ${f(r[1])}"/>`});
+ document.getElementById(id).innerHTML=`<p class="mut" style="margin:0 0 6px">${name}</p><svg viewBox="0 0 ${W} ${D.length*rh}" role="group" aria-label="${name}">${s}</svg>`+tbl([first,'Net revenue'],D)}
+function draw(){cols('c1',1,1600000,400000,[9,10,11],[11],'Net revenue');cols('c2',2,200000,50000,[1,12],[1,12],'Cancelled value');bars('c3',P,'Top 10 products by net revenue','Product');bars('c4',C,'Top 10 markets outside the UK by net revenue','Country')}
+draw();let ww=innerWidth<620;addEventListener('resize',()=>{if(ww!=innerWidth<620){ww=!ww;draw()}});
+function show(e,x,y){tip.textContent=e.dataset.t;tip.style.opacity=1;tip.style.left=Math.max(6,Math.min(x+12,innerWidth-tip.offsetWidth-8))+'px';tip.style.top=Math.max(6,y-42)+'px'}
+addEventListener('pointermove',e=>{const h=e.target.closest&&e.target.closest('.hit');h?show(h,e.clientX,e.clientY):tip.style.opacity=0});
+addEventListener('focusin',e=>{if(e.target.matches('.hit')){const b=e.target.getBoundingClientRect();show(e.target,b.x,b.y+30)}else tip.style.opacity=0});
+const root=document.documentElement,th=document.getElementById('th');let d=matchMedia('(prefers-color-scheme:dark)').matches;const lb=()=>th.textContent=d?'Light theme':'Dark theme';lb();th.onclick=()=>{d=!d;root.dataset.theme=d?'dark':'light';lb()};
+</script></body></html>
